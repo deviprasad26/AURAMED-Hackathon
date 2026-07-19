@@ -1,0 +1,45 @@
+{% extends "triage/base.html" %}
+{% block title %}New Triage Session – AuraMed AI{% endblock %}
+
+{% block content %}
+<div class="page-head reveal" style="--d:0s">
+  <div>
+    <span class="eyebrow">Triage</span>
+    <h1>New Patient Session</h1>
+    <p>Paste or dictate raw notes. AI extracts vitals, symptoms, and priority.</p>
+  </div>
+  <button id="aiFabInline" type="button" class="primary-btn"
+    onclick="document.getElementById('aiFab').click()">✦ Ask AI Copilot</button>
+</div>
+
+<div class="triage-layout">
+  <div class="input-panel reveal" style="--d:.08s">
+    <div class="panel-head">
+      <h2>📋 Patient notes / transcript</h2>
+      <div style="display:flex;gap:8px">
+        <button id="sampleBtn" class="ghost-btn" type="button">Load sample</button>
+        <button id="clearBtn" class="ghost-btn" type="button">Clear</button>
+      </div>
+    </div>
+    <form id="triageForm">
+      {% csrf_token %}
+      <textarea id="note"
+        placeholder="e.g. 45yo male, crushing chest pain radiating to left arm, started 20 min ago, sweating. BP 90/60, HR 128, SpO2 88%. History of hypertension, takes lisinopril…"
+        aria-label="Patient notes"></textarea>
+      <div class="form-actions">
+        <button class="primary-btn glow-btn" type="submit">✦ Analyze &amp; Triage</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="result-panel reveal" style="--d:.16s">
+    <div id="resultPanel">
+      <div class="empty-state">
+        <span>AI</span>
+        <h2>Clinical summary will appear here</h2>
+        <p>Priority score, extracted vitals, risks, and recommended next action.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

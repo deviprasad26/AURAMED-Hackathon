@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign In – AuraMed AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#060d1a;background-image:radial-gradient(ellipse at 15% 40%,rgba(26,92,232,.22) 0%,transparent 55%),radial-gradient(ellipse at 85% 15%,rgba(79,70,229,.18) 0%,transparent 50%),radial-gradient(ellipse at 55% 85%,rgba(16,185,129,.1) 0%,transparent 45%);overflow:hidden;position:relative;padding:20px}
+body::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:52px 52px;animation:grid 25s linear infinite}
+@keyframes grid{to{transform:translateY(52px)}}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:float 9s ease-in-out infinite}
+.o1{width:380px;height:380px;background:rgba(26,92,232,.2);top:-100px;left:-100px}
+.o2{width:300px;height:300px;background:rgba(79,70,229,.16);bottom:-80px;right:-80px;animation-delay:-4s}
+.o3{width:220px;height:220px;background:rgba(16,185,129,.1);top:50%;left:65%;animation-delay:-7s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-18px)}}
+.wrap{position:relative;z-index:10;width:100%;max-width:480px;animation:rise .5s cubic-bezier(.4,0,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.card{background:rgba(255,255,255,.065);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 40px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);overflow:hidden}
+.card-head{padding:36px 36px 0;text-align:center}
+.logo-icon{width:58px;height:58px;border-radius:15px;background:linear-gradient(135deg,#1a5ce8,#4f46e5);display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;box-shadow:0 10px 28px rgba(26,92,232,.5);margin-bottom:14px}
+.card-head h1{font-size:26px;font-weight:800;color:#fff;letter-spacing:-.3px}
+.card-head p{font-size:13px;color:rgba(255,255,255,.45);margin-top:4px}
+.pills{display:flex;justify-content:center;gap:8px;margin:16px 0 0}
+.pill{padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.05em}
+.pill.r{background:rgba(192,23,43,.2);color:#fca5a5;border:1px solid rgba(192,23,43,.3)}
+.pill.y{background:rgba(150,96,10,.2);color:#fcd34d;border:1px solid rgba(150,96,10,.3)}
+.pill.g{background:rgba(10,124,62,.2);color:#6ee7b7;border:1px solid rgba(10,124,62,.3)}
+.tabs{display:flex;margin:22px 36px 0;background:rgba(0,0,0,.3);border-radius:10px;padding:4px;gap:4px}
+.tab{flex:1;padding:9px;border:none;border-radius:7px;font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:rgba(255,255,255,.4);transition:all .2s;font-family:'Inter',sans-serif}
+.tab.active{background:rgba(26,92,232,.8);color:#fff;box-shadow:0 2px 10px rgba(26,92,232,.4)}
+.card-body{padding:22px 36px 36px}
+.panel{display:none}.panel.active{display:block}
+.alert{display:flex;align-items:flex-start;gap:10px;border-radius:10px;padding:11px 14px;margin-bottom:16px;font-size:13px;line-height:1.55}
+.alert.err{background:rgba(192,23,43,.15);border:1px solid rgba(192,23,43,.35);color:#fca5a5}
+.alert.inf{background:rgba(26,92,232,.15);border:1px solid rgba(26,92,232,.35);color:#93c5fd}
+.field{margin-bottom:15px;position:relative}
+.field label{display:block;font-size:11px;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:9px;color:#fff;font-size:15px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s,background .2s,box-shadow .2s}
+.field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.22)}
+.field input:focus,.field select:focus{border-color:rgba(26,92,232,.8);background:rgba(26,92,232,.1);box-shadow:0 0 0 3px rgba(26,92,232,.2)}
+.field select option{background:#1a2540}
+.field textarea{resize:vertical;min-height:64px}
+.eye{position:absolute;right:13px;bottom:13px;cursor:pointer;color:rgba(255,255,255,.35);font-size:16px;user-select:none}
+.eye:hover{color:rgba(255,255,255,.7)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.meta-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.remember{display:flex;align-items:center;gap:8px;cursor:pointer;color:rgba(255,255,255,.5);font-size:13px}
+.remember input{width:16px;height:16px;accent-color:#1a5ce8;cursor:pointer}
+.forgot{font-size:13px;color:#93c5fd;text-decoration:none;font-weight:600}
+.forgot:hover{opacity:.75}
+.field-err{font-size:12px;color:#fca5a5;margin-top:5px;display:none}
+.field.invalid input{border-color:rgba(192,23,43,.7)}
+.field.invalid .field-err{display:block}
+.btn{width:100%;padding:14px;background:linear-gradient(135deg,#1a5ce8,#4f46e5);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 24px rgba(26,92,232,.4);transition:transform .15s,box-shadow .15s;margin-top:6px}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 32px rgba(26,92,232,.55)}
+.foot{text-align:center;font-size:13px;color:rgba(255,255,255,.3);margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);line-height:1.7}
+.foot a{color:#93c5fd;font-weight:600;text-decoration:none}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-bg.open{display:flex}
+.modal{background:#1a2540;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:32px;width:90%;max-width:380px;animation:rise .25s ease}
+.modal h3{font-size:18px;font-weight:700;color:#fff;margin-bottom:8px}
+.modal p{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:20px;line-height:1.55}
+.modal-close{float:right;background:none;border:none;color:rgba(255,255,255,.4);font-size:20px;cursor:pointer;margin-top:-4px}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<!-- Forgot Password Modal -->
+<div class="modal-bg" id="forgotModal">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('forgotModal').classList.remove('open')">✕</button>
+    <h3>Reset Password</h3>
+    <p>Enter your email and we'll send a reset link.</p>
+    <div class="field"><label>Email Address</label><input type="email" id="forgotEmail" placeholder="you@hospital.org"></div>
+    <button class="btn" onclick="handleForgot()">Send Reset Link →</button>
+    <div id="forgotMsg" style="margin-top:12px;font-size:13px;color:#6ee7b7;display:none">✅ If registered, a reset link has been sent.</div>
+  </div>
+</div>
+
+<div class="wrap">
+<div class="card">
+  <div class="card-head">
+    <div class="logo-icon">A</div>
+    <h1>AuraMed AI</h1>
+    <p>Emergency Triage Platform</p>
+    <div class="pills">
+      <span class="pill r">● RED</span>
+      <span class="pill y">● YELLOW</span>
+      <span class="pill g">● GREEN</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab {% if tab == 'signup' %}{% else %}active{% endif %}" id="tab-login" onclick="switchTab('login')">Sign In</button>
+    <button class="tab {% if tab == 'signup' %}active{% endif %}" id="tab-signup" onclick="switchTab('signup')">Sign Up</button>
+  </div>
+
+  <div class="card-body">
+
+    <!-- LOGIN PANEL -->
+    <div id="panel-login" class="panel {% if tab == 'signup' %}{% else %}active{% endif %}">
+      {% if error %}
+        <div class="alert err">⚠ {{ error }}</div>
+      {% elif next %}
+        <div class="alert inf">🔒 Please sign in to access that page.</div>
+      {% endif %}
+      <form id="loginForm" method="post" action="{% url 'triage:login' %}" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="field" id="f-identifier">
+          <label>Email / Mobile / Username</label>
+          <input type="text" name="identifier" placeholder="Enter email, phone, or username">
+          <span class="field-err">This field is required.</span>
+        </div>
+        <div class="field" id="f-password">
+          <label>Password</label>
+          <input type="password" name="password" id="loginPassword" placeholder="Enter your password">
+          <span class="eye" onclick="togglePass('loginPassword',this)">👁</span>
+          <span class="field-err">Password is required.</span>
+        </div>
+        <div class="meta-row">
+          <label class="remember"><input type="checkbox" name="remember_me"> Remember me</label>
+          <a href="#" class="forgot" onclick="openForgot();return false">Forgot password?</a>
+        </div>
+        <button class="btn" type="submit">Sign In →</button>
+      </form>
+      <p class="foot">New here? <a href="#" onclick="switchTab('signup');return false">Create an account →</a></p>
+    </div>
+
+    <!-- SIGNUP PANEL -->
+    <div id="panel-signup" class="panel {% if tab == 'signup' %}active{% endif %}">
+      {% if signup_error %}
+        <div class="alert err">⚠ {{ signup_error }}</div>
+      {% endif %}
+      <form id="signupForm" method="post" action="{% url 'triage:signup' %}" novalidate>
+        {% csrf_token %}
+        <div class="row2">
+          <div class="field" id="f-full_name">
+            <label>Full Name *</label>
+            <input type="text" name="full_name" placeholder="Dr. Priya Nanda" value="{{ signup_data.full_name|default:'' }}">
+            <span class="field-err">Full name is required.</span>
+          </div>
+          <div class="field" id="f-email">
+            <label>Email *</label>
+            <input type="email" name="email" placeholder="you@hospital.org" value="{{ signup_data.email|default:'' }}">
+            <span class="field-err">Valid email is required.</span>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Role</label>
+            <select name="role">
+              <option value="paramedic">Paramedic</option>
+              <option value="nurse">Nurse</option>
+              <option value="physician">Physician</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Unit / Station</label>
+            <input type="text" name="unit" placeholder="e.g. Field Unit 4" value="{{ signup_data.unit|default:'' }}">
+          </div>
+        </div>
+        <div class="field" id="f-su-password">
+          <label>Password *</label>
+          <input type="password" name="su_password" id="suPassword" placeholder="Min 6 characters">
+          <span class="eye" onclick="togglePass('suPassword',this)">👁</span>
+          <span class="field-err">Min 6 characters required.</span>
+        </div>
+        <button class="btn" type="submit">Create Account →</button>
+      </form>
+      <p class="foot">Already have an account? <a href="#" onclick="switchTab('login');return false">Sign in →</a></p>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+function switchTab(tab){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+tab).classList.add('active');
+  document.getElementById('tab-'+tab).classList.add('active');
+}
+function togglePass(id,eye){
+  var i=document.getElementById(id);
+  i.type=i.type==='password'?'text':'password';
+  eye.textContent=i.type==='password'?'👁':'🙈';
+}
+function openForgot(){
+  document.getElementById('forgotModal').classList.add('open');
+  document.getElementById('forgotMsg').style.display='none';
+}
+function handleForgot(){
+  var e=document.getElementById('forgotEmail').value.trim();
+  if(!e){alert('Please enter your email.');return;}
+  document.getElementById('forgotMsg').style.display='block';
+  setTimeout(()=>document.getElementById('forgotModal').classList.remove('open'),2500);
+}
+document.getElementById('forgotModal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
+document.getElementById('loginForm').addEventListener('submit',function(e){
+  var id=document.querySelector('[name=identifier]'),pw=document.getElementById('loginPassword');
+  var ok=true;
+  document.getElementById('f-identifier').classList.toggle('invalid',!id.value.trim()); if(!id.value.trim())ok=false;
+  document.getElementById('f-password').classList.toggle('invalid',!pw.value); if(!pw.value)ok=false;
+  if(!ok)e.preventDefault();
+});
+var sf=document.getElementById('signupForm');
+if(sf)sf.addEventListener('submit',function(e){
+  var n=this.querySelector('[name=full_name]'),em=this.querySelector('[name=email]'),pw=document.getElementById('suPassword');
+  var ok=true;
+  document.getElementById('f-full_name').classList.toggle('invalid',!n.value.trim()); if(!n.value.trim())ok=false;
+  document.getElementById('f-email').classList.toggle('invalid',!em.value.includes('@')); if(!em.value.includes('@'))ok=false;
+  document.getElementById('f-su-password').classList.toggle('invalid',pw.value.length<6); if(pw.value.length<6)ok=false;
+  if(!ok)e.preventDefault();
+});
+</script>
+</body>
+</html>

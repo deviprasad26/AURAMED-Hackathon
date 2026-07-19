@@ -1,0 +1,103 @@
+{% extends "triage/base.html" %}
+{% block title %}AuraMed AI – Emergency Triage, Instantly Structured{% endblock %}
+{% block body_class %}landing-body{% endblock %}
+
+{% block page %}
+<header class="topbar">
+  <a class="brand" href="{% url 'triage:landing' %}">
+    <span class="brand-mark">A</span><span>AuraMed AI</span>
+  </a>
+  <nav class="topnav">
+    <a href="{% url 'triage:dashboard' %}">Dashboard</a>
+    <a href="{% url 'triage:new_session' %}">Triage</a>
+  </nav>
+  <a class="primary-btn" href="{% url 'triage:new_session' %}">Start Triage →</a>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow pill-tag">⚡ Built for the first five minutes</span>
+    <h1>Turn chaotic field notes into <span class="grad-text">clinical priority</span> in seconds.</h1>
+    <p class="hero-sub">AuraMed AI reads a paramedic's raw notes — spoken or typed, in any language — and instantly returns a structured summary: vitals, symptoms, risk flags, and a Red / Yellow / Green triage call.</p>
+    <div class="hero-actions">
+      <a class="primary-btn glow-btn" href="{% url 'triage:new_session' %}">Start a Triage Session →</a>
+      <a class="secondary-btn" href="{% url 'triage:dashboard' %}">View Live Dashboard</a>
+    </div>
+    <p class="hero-hint">💡 The <strong>Ask AI</strong> button in the corner works on every page — talk or type in your language.</p>
+  </div>
+  <div class="hero-visual">
+    <div class="floating-card card-red reveal-card">
+      <span class="badge red">RED</span>
+      <strong>Chest pain · SpO2 88%</strong>
+      <small>BP 90/60 · HR 132 · Immediate</small>
+    </div>
+    <div class="floating-card card-yellow reveal-card" style="animation-delay:.15s">
+      <span class="badge yellow">YELLOW</span>
+      <strong>Fever 102.5 · Rapid breathing</strong>
+      <small>SpO2 94 · Pediatric · Urgent</small>
+    </div>
+    <div class="floating-card card-green reveal-card" style="animation-delay:.3s">
+      <span class="badge green">GREEN</span>
+      <strong>Twisted ankle · Stable</strong>
+      <small>Vitals normal · Routine</small>
+    </div>
+    <div class="pulse-orb"></div>
+  </div>
+</section>
+
+<section class="stats-strip">
+  <div class="stat-item"><strong>&lt;10s</strong><span>Average triage turnaround</span></div>
+  <div class="stat-divider"></div>
+  <div class="stat-item"><strong>Zero install</strong><span>Runs in any browser</span></div>
+  <div class="stat-divider"></div>
+  <div class="stat-item"><strong>Any language</strong><span>Voice or text input</span></div>
+  <div class="stat-divider"></div>
+  <div class="stat-item"><strong>Offline-ready</strong><span>Rule engine works without API</span></div>
+</section>
+
+<section class="section-block">
+  <p class="eyebrow" style="text-align:center">What it does</p>
+  <h2 class="section-title">One note in. A full clinical picture out.</h2>
+  <div class="feature-grid">
+    <article class="feature-card">
+      <div class="feature-icon">📝</div>
+      <h3>Single-Input Capture</h3>
+      <p>No dropdowns, no multi-page forms. One box for raw notes or a spoken transcript — built for hands-full, high-stress moments.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">🧠</div>
+      <h3>AI Feature Extraction</h3>
+      <p>Vitals, symptoms, medications, and risk factors are pulled out automatically and shown as structured, scannable data.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">🚦</div>
+      <h3>Dynamic Triage Scoring</h3>
+      <p>An objective Red / Yellow / Green priority, reasoned against standard triage protocols — biased toward caution when uncertain.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">🌐</div>
+      <h3>Talk To It. In Your Language.</h3>
+      <p>The AI Copilot on every page listens and replies by voice or text, automatically matching whatever language you speak.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section-block">
+  <p class="eyebrow" style="text-align:center">The workflow</p>
+  <h2 class="section-title">How it works</h2>
+  <div class="steps-row">
+    <div class="step"><span class="step-num">1</span><h4>Capture</h4><p>Type or dictate the patient's condition, exactly as it comes in.</p></div>
+    <div class="step-arrow">→</div>
+    <div class="step"><span class="step-num">2</span><h4>Extract</h4><p>AI structures vitals, symptoms, meds, and risk factors from the raw text.</p></div>
+    <div class="step-arrow">→</div>
+    <div class="step"><span class="step-num">3</span><h4>Triage</h4><p>A Red / Yellow / Green priority and next action appear in under 10 seconds.</p></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <h2>Ready to see it work on a real note?</h2>
+  <p>Use the sample note or paste your own — no signup required.</p>
+  <a class="primary-btn glow-btn" href="{% url 'triage:new_session' %}">Try a Triage Session →</a>
+</section>
+
+{% endblock %}

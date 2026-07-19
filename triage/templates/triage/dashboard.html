@@ -1,0 +1,46 @@
+{% extends "triage/base.html" %}
+{% block title %}Dashboard – AuraMed AI{% endblock %}
+{% block content %}
+
+<section class="page-head reveal" style="--d:0s">
+  <div>
+    <p class="eyebrow">Real-time clinical queue</p>
+    <h1>Active Triage Overview</h1>
+    <p>AI-assisted prioritization for ER and field response teams.</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="primary-btn" type="button"
+      onclick="document.getElementById('aiFab').click()">✦ Ask AI Copilot</button>
+    <a class="secondary-btn" href="{% url 'triage:new_session' %}">+ New Triage</a>
+  </div>
+</section>
+
+<section class="metric-grid" aria-label="Priority counts">
+  <article class="metric red reveal" style="--d:.04s"><span>Red</span><strong>{{ counts.red }}</strong><small>Immediate</small></article>
+  <article class="metric yellow reveal" style="--d:.08s"><span>Yellow</span><strong>{{ counts.yellow }}</strong><small>Urgent</small></article>
+  <article class="metric green reveal" style="--d:.12s"><span>Green</span><strong>{{ counts.green }}</strong><small>Stable</small></article>
+  <article class="metric blue reveal" style="--d:.16s"><span>Avg. AI score</span><strong>56</strong><small>Live demo</small></article>
+</section>
+
+<section class="panel reveal" style="--d:.2s" id="patients">
+  <div class="panel-head">
+    <h2>Patient Queue</h2>
+    <span>Updated just now</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Priority</th><th>Patient</th><th>Time</th><th>Key symptoms</th><th>Clinician</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for patient in patients %}
+        <tr onclick="window.location.href='{% url 'triage:patient_summary' patient.id %}'">
+          <td><span class="badge {{ patient.priority|lower }}">{{ patient.priority }}</span></td>
+          <td><strong>{{ patient.name }}</strong><small>ID {{ patient.id }} · {{ patient.age }} yrs</small></td>
+          <td>{{ patient.time }}</td><td>{{ patient.symptoms }}</td>
+          <td>{{ patient.clinician }}</td><td>{{ patient.status }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

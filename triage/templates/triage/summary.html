@@ -1,0 +1,44 @@
+{% extends "triage/base.html" %}
+{% block title %}{{ patient.name }} – AuraMed AI{% endblock %}
+{% block content %}
+
+<div class="page-head reveal" style="--d:0s">
+  <div>
+    <p class="eyebrow">Patient summary</p>
+    <h1>{{ patient.name }} <span class="badge {{ patient.priority|lower }}" style="font-size:14px">{{ patient.priority }}</span></h1>
+    <p>ID {{ patient.id }} · {{ patient.age }} yrs · Admitted {{ patient.time }}</p>
+  </div>
+  <button class="primary-btn" type="button"
+    onclick="document.getElementById('aiFab').click()">✦ Ask AI Copilot</button>
+</div>
+
+<div class="summary-grid">
+  <div class="panel reveal" style="--d:.06s">
+    <div class="panel-head"><h2>🧠 AI Clinical Summary</h2><span>Auto-generated</span></div>
+    <p class="summary-text">{{ patient.summary }}</p>
+    <div class="action-box">⚡ Recommended action: {{ patient.recommended_action }}</div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="panel reveal" style="--d:.10s">
+      <div class="panel-head"><h2>⚠ Risk Signals</h2></div>
+      <div style="padding:14px 20px"><div class="chip-list">{% for r in patient.risks %}<span>{{ r }}</span>{% endfor %}</div></div>
+    </div>
+    <div class="panel reveal" style="--d:.14s">
+      <div class="panel-head"><h2>📊 Vitals</h2></div>
+      <div style="padding:14px 20px">
+        <div class="vital-list">
+          {% for name, v in patient.vitals.items %}
+          <div><span>{{ name }}</span><strong>{{ v.value }}</strong><small>{{ v.label }}</small></div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel reveal" style="--d:.18s;margin-top:16px">
+  <div class="panel-head"><h2>🔬 Differential Prompts</h2></div>
+  <div style="padding:14px 20px"><ul class="clean-list">{% for d in patient.differential %}<li>{{ d }}</li>{% endfor %}</ul></div>
+</div>
+{% endblock %}

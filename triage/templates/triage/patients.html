@@ -1,0 +1,78 @@
+{% extends "triage/base.html" %}
+{% block title %}Patient Queue – AuraMed AI{% endblock %}
+{% block content %}
+
+<div class="page-head reveal" style="--d:0s">
+  <div>
+    <p class="eyebrow">All patients</p>
+    <h1>Patient Queue</h1>
+    <p>Full active queue — click any row for the clinical summary.</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="primary-btn" type="button"
+      onclick="document.getElementById('aiFab').click()">✦ Ask AI Copilot</button>
+    <a class="secondary-btn" href="{% url 'triage:new_session' %}">+ New Triage</a>
+  </div>
+</div>
+
+<!-- Search / filter bar -->
+<div style="margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap">
+  <input id="searchInput" type="text" placeholder="Search patient name or symptoms…"
+    style="flex:1;min-width:220px;padding:10px 14px;border:1px solid #d0d7e8;border-radius:8px;font-size:14px;outline:none">
+  <select id="priorityFilter"
+    style="padding:10px 14px;border:1px solid #d0d7e8;border-radius:8px;font-size:14px;background:#fff;cursor:pointer">
+    <option value="">All priorities</option>
+    <option value="RED">🔴 Red – Immediate</option>
+    <option value="YELLOW">🟡 Yellow – Urgent</option>
+    <option value="GREEN">🟢 Green – Stable</option>
+  </select>
+</div>
+
+<div class="panel reveal" style="--d:.1s">
+  <div class="table-wrap">
+    <table id="patientTable">
+      <thead>
+        <tr>
+          <th>Priority</th><th>Patient</th><th>Time</th>
+          <th>Key symptoms</th><th>Clinician</th><th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for patient in patients %}
+        <tr onclick="window.location.href='{% url 'triage:patient_summary' patient.id %}'"
+            data-name="{{ patient.name|lower }}"
+            data-symptoms="{{ patient.symptoms|lower }}"
+            data-priority="{{ patient.priority }}">
+          <td><span class="badge {{ patient.priority|lower }}">{{ patient.priority }}</span></td>
+          <td><strong>{{ patient.name }}</strong><small>ID {{ patient.id }} · {{ patient.age }} yrs</small></td>
+          <td>{{ patient.time }}</td>
+          <td>{{ patient.symptoms }}</td>
+          <td>{{ patient.clinician }}</td>
+          <td>{{ patient.status }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% block scripts %}
+<script>
+const searchInput = document.getElementById('searchInput');
+const priorityFilter = document.getElementById('priorityFilter');
+const rows = document.querySelectorAll('#patientTable tbody tr');
+
+function filterTable() {
+  const q = searchInput.value.toLowerCase();
+  const p = priorityFilter.value;
+  rows.forEach(row => {
+    const nameMatch = row.dataset.name.includes(q) || row.dataset.symptoms.includes(q);
+    const priorityMatch = !p || row.dataset.priority === p;
+    row.style.display = nameMatch && priorityMatch ? '' : 'none';
+  });
+}
+searchInput.addEventListener('input', filterTable);
+priorityFilter.addEventListener('change', filterTable);
+</script>
+{% endblock %}
+{% endblock %}

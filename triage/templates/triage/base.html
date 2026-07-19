@@ -1,0 +1,114 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AuraMed AI{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'triage/styles.css' %}">
+  <link rel="stylesheet" href="{% static 'triage/chat-widget.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+{% block page %}
+  <header class="topbar">
+    <a class="brand" href="{% url 'triage:landing' %}" aria-label="AuraMed AI home">
+      <span class="brand-mark">A</span>
+      <span>AuraMed AI</span>
+    </a>
+    <nav class="topnav">
+      <a href="{% url 'triage:landing' %}">Home</a>
+      <a href="{% url 'triage:dashboard' %}">Dashboard</a>
+      <a href="{% url 'triage:new_session' %}">Triage</a>
+      <a href="{% url 'triage:patients' %}">Patients</a>
+    </nav>
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="danger-btn pulse-danger" type="button">⚠ Emergency</button>
+      {% if request.user.is_authenticated %}
+      <div class="profile-wrap">
+        <button class="profile-btn" onclick="this.parentElement.classList.toggle('open')" title="Account">
+          <span class="profile-avatar">{{ request.user.first_name|first|upper|default:request.user.username|first|upper }}</span>
+        </button>
+        <div class="profile-dropdown">
+          <div class="profile-info">
+            <strong>{{ request.user.get_full_name|default:request.user.username }}</strong>
+            <span>{{ request.user.email }}</span>
+          </div>
+          <a href="{% url 'triage:logout' %}" class="profile-menu-item logout-item">⎋ Sign Out</a>
+        </div>
+      </div>
+      {% else %}
+      <a href="{% url 'triage:login' %}" class="profile-btn" title="Sign In">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </a>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="tool-title">Clinical Tools</div>
+      <a class="side-link active-link" href="{% url 'triage:new_session' %}"><span>＋</span> New Triage</a>
+      <a class="side-link" href="#"><span>☎</span> Direct Call</a>
+      <a class="side-link" href="#"><span>▦</span> Protocols</a>
+      <div class="sync-card">
+        <span class="sync-dot"></span>
+        <div><strong>System Online</strong><span>Offline fallback active</span></div>
+      </div>
+    </aside>
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+{% endblock %}
+
+<!-- ============================================================
+     AI COPILOT FLOATING WIDGET – present on every page.
+     Voice or text input, auto-detects and replies in the
+     user's language. Sends to /api/chat/ which proxies Claude.
+     ============================================================ -->
+<button id="aiFab" class="ai-fab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="aiPanel">
+  <span class="ai-fab-ring"></span>
+  <span class="ai-fab-icon">✦</span>
+  <span class="ai-fab-label">Ask AI</span>
+</button>
+
+<div id="aiPanel" class="ai-panel" role="dialog" aria-modal="false" aria-labelledby="aiPanelTitle" hidden>
+  <div class="ai-panel-head">
+    <div class="ai-panel-title">
+      <span class="ai-avatar">✦</span>
+      <div>
+        <h2 id="aiPanelTitle">AI Copilot</h2>
+        <p>Talk or type · any language</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button id="aiSpeakToggle" class="icon-btn" type="button" title="Toggle voice replies" aria-pressed="true">🔊</button>
+      <button id="aiNewChat" class="icon-btn" type="button" title="New conversation">↺</button>
+      <button id="aiClose" class="icon-btn" type="button" title="Close" aria-label="Close">✕</button>
+    </div>
+  </div>
+
+  <div id="aiMessages" class="ai-messages">
+    <div class="ai-msg ai-msg-assistant">
+      <p>Hello! I'm the AuraMed AI Copilot. Describe a patient, ask about a protocol, or ask me anything — speak or type in any language.</p>
+    </div>
+  </div>
+
+  <div id="aiError" class="ai-error" hidden></div>
+
+  <form id="aiForm" class="ai-input-row">
+    {% csrf_token %}
+    <button id="aiMic" class="icon-btn mic-btn" type="button" title="Hold to speak">🎤</button>
+    <input id="aiInput" type="text" placeholder="Type or tap mic to speak…" autocomplete="off" aria-label="Message">
+    <button class="icon-btn send-btn" type="submit" title="Send">➤</button>
+  </form>
+</div>
+
+{% block scripts %}{% endblock %}
+<script src="{% static 'triage/app.js' %}"></script>
+<script src="{% static 'triage/chat-widget.js' %}"></script>
+</body>
+</html>
